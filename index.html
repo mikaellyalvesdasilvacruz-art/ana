@@ -107,6 +107,22 @@ main{padding-bottom:80px}
 .controles{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:10px;touch-action:none}
 .controles button{min-height:84px;font-size:2.2rem;touch-action:none;-webkit-user-select:none}
 .controles button:last-child{background:#4cbb5f}
+.pista{position:relative;height:340px;border-radius:18px;overflow:hidden}
+.pista.estrada{background:linear-gradient(90deg,transparent 32.6%,#fff9 32.6% 34%,transparent 34% 66%,#fff9 66% 67.4%,transparent 67.4%),#5b6475}
+.pista.ceu{background:linear-gradient(#5fb8f5,#cdeeff)}
+.pista .coisa,.pista .eu{position:absolute;transform:translate(-50%,-50%);font-size:2.6rem;line-height:1}
+.pista .eu{top:82%;transition:left .12s;z-index:2}.pista .eu .boneca{width:58px;margin:0}
+.pista .carro{display:inline-block;transform:rotate(90deg);font-size:3.2rem}
+.lados{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;touch-action:none}.lados button{font-size:2.2rem;min-height:70px}
+.gol{position:relative;height:220px;border-radius:14px;background:linear-gradient(#bfe6ff 55%,#58b368 55%);overflow:hidden;margin-bottom:10px}
+.gol::before{content:"";position:absolute;left:6%;right:6%;top:10%;height:45%;border:7px solid #fff;border-bottom:0;background:repeating-linear-gradient(45deg,#fff5 0 2px,transparent 2px 14px)}
+.goleiro,.bolag{position:absolute;transform:translate(-50%,-50%);left:50%;transition:all .45s;font-size:2.8rem}.goleiro{top:40%}.bolag{top:82%;z-index:2}
+.camisa{display:inline-block;background:#c8102e;color:#fff;font-size:3.4rem;font-weight:800;padding:6px 26px;border-radius:26px 26px 8px 8px;margin:6px}
+.menu{grid-template-columns:repeat(3,1fr)}.menu .g{font-size:2.6rem}
+.retrato{padding:6px}.retrato img{width:100%;border-radius:12px;display:block}
+.grande{width:100%;border-radius:16px}img.modelo{display:block;width:120px;height:120px}
+.botao-foto{display:block;border-radius:18px;padding:14px;font-weight:700;cursor:pointer}
+.mesa img{width:100%;height:100%;border-radius:12px;display:block}
 .paleta{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:12px}
 .paleta button{min-height:44px;padding:0;border:2px solid #0002}
 .sel{outline:4px solid var(--rosa)}
@@ -285,11 +301,11 @@ function inicio(){
  mostrar(`Olá, ${dados.nome}! Onde vamos brincar?`,`
   ${boneca()}<h1>Ana</h1><h2 id="ola"></h2>
   <button id="turma" class="turma">${PRIMOS.map((_,k)=>primo(k,'danca')).join('')}<span class="p">A turma</span></button>
-  <div class="grade">${[['🌟','Salto das Estrelas'],['🧁','Confeitaria'],['🎨','Ateliê de Pintura'],['🐶','Meu Bichinho'],['🧩','Quebra-cabeça'],['👩‍⚕️','Profissões'],['📚','Escolinha'],['🎵','Música'],['👗','Vestir e maquiar'],['🛹','Skate'],['🃏','Memória'],['🕵️','Detetive'],['🔠','Monte a palavra'],['🧪','Laboratório de slime']].map(([e,n],i)=>`<button data-j="${i}"><span class="g">${e}</span><span class="p">${n}</span></button>`).join('')}
+  <div class="grade menu">${[['👨‍👩‍👧','Minha família'],['👩‍🍳','Cozinha'],['🏎️','Corrida'],['🚲','Bicicleta'],['⚽','Futebol'],['⭐','Super Ana'],['🔟','Camisa 10'],['🌟','Salto das Estrelas'],['🧁','Confeitaria'],['🎨','Ateliê de Pintura'],['🐶','Meu Bichinho'],['🧩','Quebra-cabeça'],['👩‍⚕️','Profissões'],['📚','Escolinha'],['🎵','Música'],['👗','Vestir e maquiar'],['🛹','Skate'],['🃏','Memória'],['🕵️','Detetive'],['🔠','Monte a palavra'],['🧪','Laboratório de slime']].map(([e,n],i)=>`<button data-j="${i}"><span class="g">${e}</span><span class="p">${n}</span></button>`).join('')}
   <button id="trocar"><span class="g">✏️</span><span class="p">Trocar nome</span></button></div>
   <p style="margin-top:12px"><button id="voz">🗣️ Escolher a voz</button></p>`);
  $('#ola').textContent=`Olá, ${dados.nome}! Onde vamos brincar?`;
- const jogos=[saltos,confeitaria,atelie,bichinho,quebra,profissoes,escolinha,musica,vestir,skate,memoria,detetive,palavras,slime];
+ const jogos=[familia,cozinha,corrida,bicicleta,futebol,resgate,camisa7,saltos,confeitaria,atelie,bichinho,quebra,profissoes,escolinha,musica,vestir,skate,memoria,detetive,palavras,slime];
  tela.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{tom([659]);jogos[b.dataset.j]()});
  $('#voz').onclick=escolherVoz;
  $('#turma').onclick=verTurma;
@@ -853,7 +869,7 @@ function aula(m,perguntas,k,acertos){
  if(k>=perguntas.length){
   mostrar(`Aula terminada! Você acertou ${acertos} de primeira.`,`<div class="g pula">🎓</div><div class="cartao"><h2>Aula terminada!</h2>
    <p class="fala">Você acertou ${acertos} de ${k} de primeira.</p><p class="aviso" role="status"></p></div><button class="principal" id="voltar">Aprender mais</button>`);
-  ganharEstrela();aviso('+1 ⭐');$('#voltar').onclick=escolinha;return;
+  ganharEstrela();aviso('+1 ⭐');$('#voltar').onclick=m[3]?camisa7:escolinha;return;
  }
  const q=perguntas[k];let primeira=true;
  mostrar(q.fala||q.perg,`<p class="p">${m[1]} · ${k+1} de ${perguntas.length}</p><div class="cartao"><div class="g">${q.fig}</div><h2>${q.perg}</h2>
@@ -1063,6 +1079,283 @@ function jogarFase(n){
  }
  window.salto={j,tecla,solidos,bolhas};
  requestAnimationFrame(quadro);
+}
+
+// a Ana de uniforme de heroína
+const heroi=()=>{const p=partesAna(),g=i=>`<g fill="${p[i][0]}">${p[i][1]}</g>`;return `<svg class="boneca" viewBox="50 10 200 400" role="img" aria-label="Super Ana">
+ <path d="M112 206Q60 300 62 372q40-22 60 4l28-40 28 40q20-26 60-4Q236 300 188 206Z" fill="#5fd0b0"/>${g(0)}${g(1)}
+ <path d="M110 205q40-14 80 0l8 120q-48 18-96 0ZM120 328h22v52h-22zM158 328h22v52h-22z" fill="#a24fc9"/>
+ <path d="M150 226l9 20 22 2-17 14 5 22-19-12-19 12 5-22-17-14 22-2Z" fill="#ffd633"/>
+ <path d="M112 374h34v30h-40q-2-16 6-30ZM154 374h34q8 14 6 30h-40Z" fill="#1f7f86"/>${g(6)}${g(7)}${rosto()}</svg>`};
+// três faixas: carro na estrada e herói voando
+function faixas(area,o){
+ area.innerHTML=`<p class="conta" id="pontos">0 de ${o.meta}</p><div class="pista ${o.classe}"><span class="eu">${o.eu}</span></div><div class="lados"><button data-l="-1" aria-label="esquerda">⬅️</button><button data-l="1" aria-label="direita">➡️</button></div>`;
+ const pista=area.querySelector('.pista'),eu=pista.querySelector('.eu'),v=vez;
+ let faixa=1,pontos=0,passo=0,coisas=[],batida=0;
+ const xis=f=>(f*2+1)*100/6+'%';
+ const andar=d=>{faixa=Math.max(0,Math.min(2,faixa+d));eu.style.left=xis(faixa);tom([520])};
+ eu.style.left=xis(1);
+ area.querySelectorAll('[data-l]').forEach(b=>b.onpointerdown=()=>andar(+b.dataset.l));
+ const relogio=setInterval(()=>{
+  if(v!==vez)return clearInterval(relogio);
+  if(passo++%22===0){const bom=sorte(5)<3,el=document.createElement('span'),c={el,bom,f:sorte(3),y:-8};el.className='coisa';el.textContent=bom?o.bom:o.ruim;el.style.left=xis(c.f);el.style.top='-8%';pista.append(el);coisas.push(c)}
+  coisas=coisas.filter(c=>{
+   c.y+=1.6;c.el.style.top=c.y+'%';
+   if(c.f===faixa&&c.y>72&&c.y<92){
+    c.el.remove();
+    if(c.bom){pontos++;tom([660,990]);area.querySelector('#pontos').textContent=`${pontos} de ${o.meta}`}
+    else{tom([160,110]);eu.classList.add('treme');clearTimeout(batida);batida=setTimeout(()=>eu.classList.remove('treme'),400)}
+    return false;
+   }
+   if(c.y>106){c.el.remove();return false}
+   return true;
+  });
+  if(pontos>=o.meta){clearInterval(relogio);area.querySelectorAll('[data-l]').forEach(b=>b.disabled=true);venceu(o.licao,o.denovo)}
+ },50);
+}
+function corrida(){
+ comecar('Corrida','Use as setas para pegar as estrelas e desviar dos cones.','🏎️',a=>faixas(a,{classe:'estrada',eu:'<span class="carro">🏎️</span>',bom:'⭐',ruim:'🚧',meta:10,denovo:corrida,licao:'No carro, todo mundo usa cinto. Criança vai no banco de trás, na cadeirinha ou assento certo.'}));
+}
+function resgate(){
+ comecar('Super Ana',`A Super ${dados.nome} vai salvar os gatinhos! Desvie das nuvens de chuva.`,'⚡',a=>faixas(a,{classe:'ceu',eu:heroi(),bom:'🐱',ruim:'⛈️',meta:8,denovo:resgate,licao:'Herói de verdade ajuda quem precisa, e chama um adulto quando é perigoso.'}));
+}
+function bicicleta(){
+ comecar('Bicicleta','Toque em PULAR para passar por cima das pedras e poças.','🚲',a=>pulos(a,{eu:'🚲',obstaculos:['🪨','💧','🪵'],meta:8,denovo:bicicleta,licao:'Para andar de bicicleta, use capacete e brinque longe dos carros.'}));
+}
+function futebol(camisa){
+ const sete=camisa===true;
+ mostrar('Chute para o gol! Escolha um canto.',`<h1>${sete?'Pênaltis com a camisa 10':'Futebol'}</h1><div class="cartao"><p class="conta" id="pontos">⚽ 0 gols</p>
+  <div class="gol"><span class="goleiro">🧤</span><span class="bolag">⚽</span></div>
+  <div class="grade3"><button data-c="0">⬅️ Esquerda</button><button data-c="1">⬆️ Meio</button><button data-c="2">➡️ Direita</button></div><p class="aviso" role="status"></p></div>${sete?'<div class="camisa">10</div>':''}`);
+ let gols=0,chutes=0;
+ const bola=$('.bolag'),goleiro=$('.goleiro'),bs=[...tela.querySelectorAll('[data-c]')],x=['18%','50%','82%'];
+ bs.forEach(b=>b.onclick=()=>{
+  const c=+b.dataset.c,g=sorte(5)<2?c:(c+1+sorte(2))%3;
+  bs.forEach(k=>k.disabled=true);goleiro.style.left=x[g];bola.style.left=x[c];bola.style.top='30%';tom([300]);
+  depois(550,()=>{
+   chutes++;
+   if(g!==c){gols++;tom([523,659,784,1047]);aviso('GOOOL! 🎉')}else{tom([220,196]);aviso('O goleiro pegou! Chute de novo.','var(--rosa)')}
+   $('#pontos').textContent=`⚽ ${gols} ${gols===1?'gol':'gols'}`;
+   depois(1100,()=>{
+    bola.style.left='50%';bola.style.top='82%';goleiro.style.left='50%';
+    if(chutes<5)return bs.forEach(k=>k.disabled=false);
+    contarGols(gols,sete);
+   });
+  });
+ });
+}
+function contarGols(gols,sete){
+ const ops=mistura([gols,...[0,1,2,3,4,5].filter(n=>n!==gols).sort(()=>Math.random()-.5).slice(0,2)]);
+ mostrar('Você chutou 5 vezes. Quantos gols você fez?',`<div class="cartao"><h2>Quantos gols você fez?</h2><div class="objetos">${'🥅⚽ '.repeat(gols)||'Nenhum desta vez!'}</div>
+  <div class="grade3">${ops.map(n=>`<button data-o="${n}" class="conta">${n}</button>`).join('')}</div><p class="aviso" role="status"></p></div>`);
+ tela.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{
+  if(+b.dataset.o!==gols){b.disabled=true;tom([220]);return aviso('Conte as bolas de novo.','var(--rosa)')}
+  tela.querySelectorAll('[data-o]').forEach(k=>k.disabled=true);
+  venceu('Num time, todo mundo ajuda. Quem ganha e quem perde se cumprimenta no final.',()=>futebol(sete));
+ });
+}
+const FATOS7=['🔟','Camisa 10',fixas([
+ ['🌍','Em que país a jogadora Marta nasceu?',['Brasil','Japão','Itália'],'Marta nasceu em Alagoas, no Brasil.'],
+ ['👕','Qual número de camisa a Marta usa na seleção?',['10','1','22'],'A camisa 10 costuma ser de quem cria as jogadas.'],
+ ['⚽','Que esporte a Marta joga?',['Futebol','Vôlei','Natação'],'Marta é uma das maiores jogadoras de futebol da história.'],
+ ['🏆','Quantas vezes a Marta foi eleita a melhor do mundo pela FIFA?',['6','1','2'],'Foram seis vezes. Um recorde entre as mulheres!'],
+ ['✋','No futebol, quem pode pegar a bola com a mão dentro da área?',['A goleira','A atacante','A torcida'],'Só a goleira, e só dentro da área dela.'],
+ ['🏃','Quantas jogadoras um time coloca em campo?',['11','3','50'],'São 11 de cada lado, contando a goleira.']]),true];
+function camisa7(){
+ mostrar('Camisa 10. Quer responder perguntas ou bater pênaltis?',`<h1>Camisa 10</h1><div class="camisa">10</div><h2>Desafio da Marta</h2>
+  <div class="grade"><button data-f="0"><span class="g">❓</span><span class="p">Perguntas</span></button><button data-f="1"><span class="g">🥅</span><span class="p">Pênaltis</span></button></div>`);
+ tela.querySelector('[data-f="0"]').onclick=()=>aula(FATOS7,FATOS7[2](),0,0);
+ tela.querySelector('[data-f="1"]').onclick=()=>futebol(true);
+}
+
+// Cozinha do Chef: contar os ingredientes, preparar com as mãos e servir
+const meio=[[38,45],[50,38],[62,45],[42,60],[58,60],[50,52]];
+const passoCozinha=(titulo,ferr,som,fundo,alvo,sabia,extra)=>({titulo,ferr,som,fundo:enorme(fundo),alvo,sabia,pos:meio,n:5,bolha:'✨',...extra});
+const assar=(comida)=>passoCozinha('Segure o dedo no botão do forno até ficar pronto.','👆','secador',comida,'🔥','O forno é muito quente. Só um adulto pode mexer.',{pos:[[84,30]],n:1,vida:50,fica:true});
+const RECEITAS=[
+ {e:'🍕',n:'Pizza',itens:[['🍅','tomates'],['🧀','fatias de queijo'],['🫒','azeitonas']],passos:[
+  passoCozinha('Amasse a massa da pizza com as mãos.','✊','mexer','🫓',ponto('#f3d9a4'),'Antes de cozinhar, o chef sempre lava as mãos.'),
+  passoCozinha('Espalhe o molho na massa toda.','🥄','mexer','🫓',ponto('#d7352a'),'O molho é feito de tomate.'),
+  assar('🍕')]},
+ {e:'🍔',n:'Hambúrguer',itens:[['🍞','pães'],['🥬','folhas de alface'],['🍅','rodelas de tomate']],passos:[
+  passoCozinha('Lave bem as verduras.','🚿','agua','🥬',ponto('#7a5a2f'),'Lavar as verduras tira a terra e os micróbios.'),
+  passoCozinha('Doure a carne virando com a espátula.','🍳','agua','🥩',ponto('#e88b8b'),'A carne precisa cozinhar bem. Fogão é só com um adulto.'),
+  passoCozinha('Monte o hambúrguer, colocando cada camada.','🤏','mexer','🍔','⭐','Verdura no lanche deixa o corpo mais forte.')]},
+ {e:'🥤',n:'Suco de frutas',itens:[['🍊','laranjas'],['🍓','morangos'],['🍌','bananas']],passos:[
+  passoCozinha('Lave as frutas.','🚿','agua','🍊',ponto('#7a5a2f'),'Frutas têm vitaminas que ajudam a não ficar doente.'),
+  passoCozinha('Segure o botão para bater no liquidificador.','👆','motor','🫙','🔴','Liquidificador tem lâmina: só com um adulto por perto.',{pos:[[50,80]],n:1,vida:45,fica:true}),
+  passoCozinha('Sirva o suco no copo.','🫗','agua','🥤','💧','Suco de fruta mata a sede, e água também é muito importante.')]},
+ {e:'🎂',n:'Bolo',itens:[['🥚','ovos'],['🥛','copos de leite'],['🥕','cenouras']],passos:[
+  passoCozinha('Mexa a massa do bolo com a colher.','🥄','mexer','🥣',ponto('#f6d67a'),'Mexer mistura os ingredientes e a massa fica lisinha.'),
+  assar('🎂'),
+  passoCozinha('Coloque a cobertura no bolo.','🍫','mexer','🎂','🍓','Doce é gostoso, mas é só um pouquinho.')]}];
+function cozinha(){
+ mostrar('Cozinha do Chef. O que vamos preparar?',`<h1>Cozinha da Chef ${dados.nome}</h1><div class="g">👨‍🍳</div><h2>O que vamos preparar?</h2>${escolhas(RECEITAS.map(r=>[r.e,r.n]),'r')}`);
+ tela.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{pedido={erros:0};tom([659]);ingredientes(RECEITAS[b.dataset.r])});
+}
+function ingredientes(r){
+ const meta=r.itens.map(()=>1+sorte(nivel()===1?3:5)),tem=r.itens.map(()=>0);
+ mostrar(`Coloque na tigela: ${r.itens.map((it,i)=>`${meta[i]} ${it[1]}`).join(', ')}.`,`<h1>${r.n}</h1><div class="cartao"><h2>Coloque na tigela:</h2>
+  <div class="receita">${r.itens.map((it,i)=>`<span>${meta[i]} ${it[0]}</span>`).join('')}</div><div class="tigela" id="tigela"></div>
+  <div class="grade3">${r.itens.map((it,i)=>`<button data-i="${i}" class="g" aria-label="${it[1]}">${it[0]}</button>`).join('')}</div><p class="aviso" role="status"></p></div>
+  <button id="limpar">↩️ Esvaziar</button><button class="principal" id="pronto">Pronto! 🥣</button>`);
+ const desenha=()=>$('#tigela').textContent=r.itens.map((it,i)=>it[0].repeat(tem[i])).join(' ');
+ tela.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(tem[i]<12){tem[i]++;tom([440+tem[i]*40]);desenha()}});
+ $('#limpar').onclick=()=>{tem.fill(0);desenha()};
+ $('#pronto').onclick=()=>{
+  const i=meta.findIndex((m,i)=>m!==tem[i]);
+  if(i<0)return certo('Muito bem, chef! 🎉',()=>preparar(r,0));
+  errado(tem[i]<meta[i]?`Faltam ${r.itens[i][0]}. Vamos contar de novo?`:`Tem ${r.itens[i][0]} demais! Toque em esvaziar.`);
+ };
+}
+function preparar(r,k){
+ if(k>=r.passos.length){
+  mostrar(`Ficou pronto! Parabéns, chef ${dados.nome}.`,`<div class="g pula">👨‍🍳</div><div class="cartao"><h2>Ficou pronto!</h2><div class="g">${r.e}✨</div><p class="aviso" role="status"></p></div>
+   <button class="principal" id="outro">Fazer outra receita 🍽️</button>`);
+  ganharEstrela();aviso('+1 ⭐');$('#outro').onclick=cozinha;return;
+ }
+ const a=r.passos[k];
+ mostrar(a.titulo,`<h1>${r.n}</h1><div class="cartao"><h2>${a.titulo}</h2><div id="area"></div><p class="aviso" role="status"></p></div>`);
+ acao($('#area'),a,()=>{aviso('Muito bem! 🎉');tom([523,784]);explicar(a.sabia,()=>preparar(r,k+1))});
+}
+
+// Minha família: as fotos são escolhidas no celular e ficam só nele (nada é enviado)
+const semHtml=t=>String(t||'').replace(/[<>&"'`]/g,'').trim().slice(0,16);
+function banco(modo,acao){
+ return new Promise((ok,erro)=>{
+  const p=indexedDB.open('familia-'+CHAVE,1);
+  p.onupgradeneeded=()=>p.result.createObjectStore('fotos',{keyPath:'id'});
+  p.onerror=()=>erro(p.error);
+  p.onsuccess=()=>{const db=p.result,t=db.transaction('fotos',modo),r=acao(t.objectStore('fotos'));
+   t.oncomplete=()=>{db.close();ok(r.result)};t.onabort=t.onerror=()=>{db.close();erro(t.error)}};
+ });
+}
+// corta em quadrado, um pouco mais para cima, onde costumam estar os rostos
+async function prepararFoto(arquivo){
+ const url=URL.createObjectURL(arquivo);
+ try{
+  const im=new Image();im.src=url;await im.decode();
+  const l=Math.min(im.width,im.height),c=document.createElement('canvas');c.width=c.height=600;
+  c.getContext('2d').drawImage(im,(im.width-l)/2,(im.height-l)*.3,l,l,0,0,600,600);
+  return c.toDataURL('image/jpeg',.82);
+ }finally{URL.revokeObjectURL(url)}
+}
+async function familia(){
+ pedido=null;
+ mostrar('Minha família.','<h1>Minha família</h1><p class="aviso" role="status">Abrindo…</p>');
+ const v=vez;let fotos=[];
+ try{fotos=await banco('readonly',s=>s.getAll())}catch(e){if(v===vez)aviso('Este aparelho não deixou guardar fotos.','var(--rosa)');return}
+ if(v!==vez)return;
+ const nomes=new Set(fotos.map(f=>f.nome).filter(Boolean));
+ mostrar('Minha família. Escolha uma brincadeira ou toque em uma foto.',`<h1>Minha família 💖</h1>
+  ${fotos.length?`<div class="grade3">${fotos.map((f,i)=>`<button data-foto="${i}" class="retrato"><img src="${f.img}" alt=""><span class="p">${semHtml(f.nome)||'✏️ nome'}</span></button>`).join('')}</div>
+  <div class="grade" style="margin-top:12px"><button data-b="quebra"><span class="g">🧩</span><span class="p">Quebra-cabeça</span></button><button data-b="pintar"><span class="g">🖍️</span><span class="p">Pintar</span></button>
+  <button data-b="memoria" ${fotos.length<2?'disabled':''}><span class="g">🃏</span><span class="p">Memória</span></button><button data-b="quem" ${nomes.size<2?'disabled':''}><span class="g">❓</span><span class="p">Quem é?</span></button></div>`:'<div class="g">👨‍👩‍👧‍👦</div><p class="fala">Peça para um adulto colocar as fotos da família.</p>'}
+  <div class="cartao" style="margin-top:12px"><p class="p">Para o adulto: as fotos ficam só neste celular. Coloque um nome em cada uma para liberar o "Quem é?".</p>
+  <label class="principal botao-foto">➕ Adicionar fotos<input type="file" id="fotos" accept="image/*" multiple hidden></label><p class="aviso" role="status"></p></div>`);
+ $('#fotos').onchange=async e=>{
+  const lista=[...e.target.files].slice(0,Math.max(0,24-fotos.length));
+  if(!lista.length)return aviso('Já são 24 fotos. Apague uma para pôr outra.','var(--rosa)');
+  aviso('Guardando…');let falhou=0,k=0;
+  for(const a of lista){try{const img=await prepararFoto(a);await banco('readwrite',s=>s.put({id:Date.now()+'-'+k++,nome:'',img}))}catch(err){falhou++}}
+  await familia();if(falhou)aviso(`${falhou} foto(s) não puderam ser guardadas.`,'var(--rosa)');
+ };
+ tela.querySelectorAll('[data-foto]').forEach(b=>b.onclick=()=>verFoto(fotos[b.dataset.foto]));
+ const umaFoto=(titulo,fn)=>{
+  mostrar(titulo,`<h1>${titulo}</h1><div class="grade3">${fotos.map((f,i)=>`<button data-uma="${i}" class="retrato"><img src="${f.img}" alt=""></button>`).join('')}</div>`);
+  tela.querySelectorAll('[data-uma]').forEach(b=>b.onclick=()=>fn(fotos[b.dataset.uma]));
+ };
+ const acoes={quebra:()=>umaFoto('Qual foto vamos montar?',montarFoto),pintar:()=>umaFoto('Qual foto vamos pintar?',pintarFoto),memoria:()=>memoriaFamilia(fotos),quem:()=>quemE(fotos)};
+ tela.querySelectorAll('[data-b]').forEach(b=>b.onclick=acoes[b.dataset.b]);
+}
+function verFoto(f){
+ mostrar('Olha a foto!',`<div class="cartao"><img class="grande" src="${f.img}" alt=""><p class="p">Nome (para o adulto escrever)</p><input id="nomef" maxlength="16" autocomplete="off">
+  <button class="principal" id="guardaf">Guardar</button></div><button id="apagaf">🗑️ Apagar esta foto</button>`);
+ $('#nomef').value=f.nome||'';
+ $('#guardaf').onclick=async()=>{await banco('readwrite',s=>s.put({...f,nome:semHtml($('#nomef').value)}));familia()};
+ let certeza=false;
+ $('#apagaf').onclick=async()=>{if(!certeza){certeza=true;$('#apagaf').textContent='Toque de novo para apagar';return}await banco('readwrite',s=>s.delete(f.id));familia()};
+}
+function montarFoto(f){
+ mostrar('Quantas peças?','<h1>Quantas peças?</h1><div class="grade3"><button data-n="2" class="conta">4</button><button data-n="3" class="conta">9</button><button data-n="4" class="conta">16</button></div>');
+ tela.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{
+  const n=+b.dataset.n,ordem=[...Array(n*n).keys()];
+  do mistura(ordem);while(ordem.every((v,i)=>v===i));
+  let primeira=null;
+  mostrar('Toque em duas peças para trocar de lugar.',`<div class="cartao"><h2>Monte a foto</h2><div class="quadro" style="grid-template-columns:repeat(${n},1fr)">${ordem.map((_,i)=>`<button data-p="${i}" aria-label="peça ${i+1}"></button>`).join('')}</div>
+   <p class="p" style="margin-top:10px">Modelo</p><img class="modelo" src="${f.img}" alt=""><p class="aviso" role="status"></p></div><button id="voltar">⬅️ Família</button>`);
+  const bs=[...tela.querySelectorAll('[data-p]')];
+  const pintar=()=>bs.forEach((x,i)=>{const v=ordem[i];x.style.backgroundImage=`url("${f.img}")`;x.style.backgroundSize=`${n*100}%`;
+   x.style.backgroundPosition=`${(v%n)*100/(n-1)}% ${Math.floor(v/n)*100/(n-1)}%`;x.classList.toggle('sel',i===primeira);x.classList.toggle('certa',v===i)});
+  pintar();
+  bs.forEach((x,i)=>x.onclick=()=>{
+   if(ordem[i]===i)return tom([990]);
+   if(primeira===null){primeira=i;tom([500]);return pintar()}
+   [ordem[primeira],ordem[i]]=[ordem[i],ordem[primeira]];primeira=null;tom([660]);pintar();
+   if(ordem.every((v,k)=>v===k)){bs.forEach(y=>y.disabled=true);$('.quadro').classList.add('pronto');ganharEstrela();aviso('Você montou! +1 ⭐')}
+  });
+  $('#voltar').onclick=familia;
+ });
+}
+// a foto vira contorno, e a tinta entra sem apagar os traços
+function contorno(ctx,img){
+ const L=600;ctx.filter='blur(1.4px)';ctx.drawImage(img,0,0,L,L);ctx.filter='none';
+ const px=ctx.getImageData(0,0,L,L),d=px.data,cinza=new Float32Array(L*L);
+ for(let i=0;i<L*L;i++)cinza[i]=d[i*4]*.3+d[i*4+1]*.59+d[i*4+2]*.11;
+ for(let y=0;y<L;y++)for(let x=0;x<L;x++){
+  const i=y*L+x;let v=255;
+  if(x>0&&y>0&&x<L-1&&y<L-1){
+   const gx=cinza[i-L+1]+2*cinza[i+1]+cinza[i+L+1]-cinza[i-L-1]-2*cinza[i-1]-cinza[i+L-1];
+   const gy=cinza[i+L-1]+2*cinza[i+L]+cinza[i+L+1]-cinza[i-L-1]-2*cinza[i-L]-cinza[i-L+1];
+   const borda=Math.hypot(gx,gy);v=borda>55?Math.max(30,190-borda):255;
+  }
+  d[i*4]=d[i*4+1]=d[i*4+2]=v;d[i*4+3]=255;
+ }
+ ctx.putImageData(px,0,0);
+}
+async function pintarFoto(f){
+ mostrar('Passe o dedo para pintar a foto.',`<div class="cartao"><canvas class="folha" id="fotop" width="600" height="600"></canvas>${paleta()}</div>
+  <button id="voltar">⬅️ Família</button> <button id="apagar">🧽 Limpar</button>`);
+ const v=vez,cv=$('#fotop'),x=cv.getContext('2d',{willReadFrequently:true}),img=new Image();img.src=f.img;
+ $('#voltar').onclick=familia;ligarPaleta();
+ await img.decode();if(v!==vez)return;
+ contorno(x,img);
+ const base=x.getImageData(0,0,600,600);
+ let antes=null,dedo=null;
+ const ponto=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*600/r.width,(e.clientY-r.top)*600/r.height]};
+ const traco=(a,b)=>{x.globalCompositeOperation=tinta==='#ffffff'?'source-over':'multiply';x.strokeStyle=tinta;x.lineWidth=30;x.lineCap='round';x.beginPath();x.moveTo(...a);x.lineTo(b[0]+.1,b[1]);x.stroke()};
+ cv.onpointerdown=e=>{if(dedo!==null)return;dedo=e.pointerId;cv.setPointerCapture(dedo);antes=ponto(e);traco(antes,antes)};
+ cv.onpointermove=e=>{if(e.pointerId!==dedo)return;const p=ponto(e);traco(antes,p);antes=p};
+ cv.onpointerup=cv.onpointercancel=e=>{if(e.pointerId===dedo)dedo=null};
+ $('#apagar').onclick=()=>x.putImageData(base,0,0);
+}
+function memoriaFamilia(fotos){
+ const pares=mistura([...fotos]).slice(0,6),n=pares.length;
+ const cartas=mistura(pares.flatMap((f,k)=>[{f,k},{f,k}]));
+ mostrar('Vire duas cartas e ache as fotos iguais.',`<h1>Memória da família</h1><div class="cartao"><div class="mesa">${cartas.map((c,i)=>`<button data-m="${i}" data-par="${c.k}">❔</button>`).join('')}</div><p class="aviso" role="status"></p></div><button id="voltar">⬅️ Família</button>`);
+ let aberta=null,travado=false,feitos=0;
+ tela.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{
+  const c=cartas[b.dataset.m];
+  if(travado||b===aberta||b.classList.contains('achada'))return;
+  b.innerHTML=`<img src="${c.f.img}" alt="">`;tom([600]);
+  if(!aberta){aberta=b;return}
+  const outra=aberta;aberta=null;
+  if(cartas[outra.dataset.m].k===c.k){b.classList.add('achada');outra.classList.add('achada');tom([784,1047]);if(++feitos===n){ganharEstrela();aviso('Você achou todos! +1 ⭐')}}
+  else{travado=true;depois(1000,()=>{b.textContent=outra.textContent='❔';travado=false})}
+ });
+ $('#voltar').onclick=familia;
+}
+function quemE(fotos){
+ const comNome=fotos.filter(f=>f.nome),certa=comNome[sorte(comNome.length)];
+ const outros=mistura([...new Set(comNome.map(f=>f.nome))].filter(n=>n!==certa.nome)).slice(0,2);
+ const ops=mistura([certa.nome,...outros]).map(semHtml);
+ mostrar('Quem é essa pessoa?',`<div class="cartao"><img class="grande" src="${certa.img}" alt=""><h2>Quem é?</h2><div class="grade3">${ops.map((n,i)=>`<button data-o="${i}">${n}</button>`).join('')}</div><p class="aviso" role="status"></p></div><button id="voltar">⬅️ Família</button>`);
+ tela.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{
+  if(ops[+b.dataset.o]!==semHtml(certa.nome)){b.disabled=true;tom([220]);return aviso('Olhe de novo…','var(--rosa)')}
+  tela.querySelectorAll('[data-o]').forEach(x=>x.disabled=true);tom([523,784]);ganharEstrela();aviso(`Isso! ${semHtml(certa.nome)} começa com ${semHtml(certa.nome)[0].toUpperCase()}. +1 ⭐`);
+  depois(2200,()=>quemE(fotos));
+ });
+ $('#voltar').onclick=familia;
 }
 
 // Estúdio de música: os sons são criados na hora, sem arquivos
